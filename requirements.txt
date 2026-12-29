@@ -1,0 +1,8 @@
+# Core offline dependencies
+numpy>=1.26
+opencv-python-headless>=4.9
+scipy>=1.11
+# Optional: Lanczos preview scaling in the desktop GUI
+# Pillow>=10.0
+# Optional: GPU acceleration (uses installed PyTorch ROCm/CUDA when available)
+# torch>=2.0

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "overlay-remover"
+version = "0.1.0"
+description = "Offline MP4 semi-transparent image and video overlay removal tool"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "alazlam-labs"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+gui = [
+    "Pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/alazlam-labs/overlay-remover"
+Repository = "https://github.com/alazlam-labs/overlay-remover"
+
+[project.scripts]
+overlay-remover = "overlay_remover.cli:main"
+overlay-remover-gui = "overlay_remover.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["overlay_remover*"]
