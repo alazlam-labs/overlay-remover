@@ -483,9 +483,14 @@ class FFmpegVideoWriter:
             try:
                 if proc.stdin is not None:
                     try:
+                        proc.stdin.flush()
+                    except Exception:
+                        pass
+                    try:
                         proc.stdin.close()
                     except Exception:
                         pass
+                    proc.stdin = None
                 if not commit:
                     proc.terminate()
                 _, err_bytes = proc.communicate(timeout=120)
